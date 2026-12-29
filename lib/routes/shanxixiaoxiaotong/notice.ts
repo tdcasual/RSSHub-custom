@@ -7,8 +7,7 @@ import { config } from '@/config';
 import type { DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
 import got from '@/utils/got';
-import { parseDate } from '@/utils/parse-date';
-import timezone from '@/utils/timezone';
+import { parseDate } from '@/utils/time';
 
 const rootUrl = 'https://shanxi.xiaoxiaotong.org';
 const listPath = '/news/noticeIndex.aspx';
@@ -48,7 +47,7 @@ function parseListDate(dateText: string): Date | undefined {
         return;
     }
 
-    return timezone(parseDate(dateText, 'YYYY-MM-DD'), +8);
+    return parseDate(dateText, 'YYYY-MM-DD', 8);
 }
 
 function parseDetailMeta($: CheerioAPI): { pubDate?: Date; author?: string } {
@@ -69,7 +68,7 @@ function parseDetailMeta($: CheerioAPI): { pubDate?: Date; author?: string } {
         .trim();
 
     return {
-        pubDate: pubDateText ? timezone(parseDate(pubDateText, 'YYYY-MM-DD'), +8) : undefined,
+        pubDate: pubDateText ? parseDate(pubDateText, 'YYYY-MM-DD', 8) : undefined,
         author: author || undefined,
     };
 }

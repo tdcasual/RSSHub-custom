@@ -9,8 +9,7 @@ import InvalidParameterError from '@/errors/types/invalid-parameter';
 import type { DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
 import got from '@/utils/got';
-import { parseDate } from '@/utils/parse-date';
-import timezone from '@/utils/timezone';
+import { parseDate } from '@/utils/time';
 
 const rootUrl = 'https://www.sxjyksfw.cn';
 const cookieJar = new CookieJar();
@@ -129,10 +128,10 @@ function parsePubDate(infoText: string): Date | undefined {
     }
 
     if (pubDateText.includes(':')) {
-        return timezone(parseDate(pubDateText, 'YYYY-MM-DD HH:mm:ss'), +8);
+        return parseDate(pubDateText, 'YYYY-MM-DD HH:mm:ss', 8);
     }
 
-    return timezone(parseDate(pubDateText, 'YYYY-MM-DD'), +8);
+    return parseDate(pubDateText, 'YYYY-MM-DD', 8);
 }
 
 function formatDownloads($: CheerioAPI): string | undefined {
@@ -253,7 +252,7 @@ async function handler(ctx) {
             return {
                 title: a.attr('title') || a.text().trim(),
                 link,
-                pubDate: pubDateText ? timezone(parseDate(pubDateText, 'YYYY-MM-DD'), +8) : undefined,
+                pubDate: pubDateText ? parseDate(pubDateText, 'YYYY-MM-DD', 8) : undefined,
                 category: categoryText ? [categoryText] : undefined,
             };
         })

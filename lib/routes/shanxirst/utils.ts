@@ -6,8 +6,7 @@ import { config } from '@/config';
 import type { DataItem } from '@/types';
 import cache from '@/utils/cache';
 import got from '@/utils/got';
-import { parseDate } from '@/utils/parse-date';
-import timezone from '@/utils/timezone';
+import { parseDate } from '@/utils/time';
 
 export const rootUrl = 'https://rst.shanxi.gov.cn';
 
@@ -66,7 +65,7 @@ export function parseListDate(dateText: string | undefined): Date | undefined {
         return;
     }
 
-    return timezone(parseDate(text, 'YYYY.MM.DD'), +8);
+    return parseDate(text, 'YYYY.MM.DD', 8);
 }
 
 export function parseDetailDate(infoText: string): Date | undefined {
@@ -77,10 +76,10 @@ export function parseDetailDate(infoText: string): Date | undefined {
     }
 
     if (dateText.includes(':')) {
-        return timezone(parseDate(dateText, 'YYYY-MM-DD HH:mm:ss'), +8);
+        return parseDate(dateText, 'YYYY-MM-DD HH:mm:ss', 8);
     }
 
-    return timezone(parseDate(dateText, 'YYYY-MM-DD'), +8);
+    return parseDate(dateText, 'YYYY-MM-DD', 8);
 }
 
 export function parseSource(infoText: string): string | undefined {

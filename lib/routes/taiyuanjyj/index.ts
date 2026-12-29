@@ -8,8 +8,7 @@ import InvalidParameterError from '@/errors/types/invalid-parameter';
 import type { DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
 import got from '@/utils/got';
-import { parseDate } from '@/utils/parse-date';
-import timezone from '@/utils/timezone';
+import { parseDate } from '@/utils/time';
 
 const rootUrl = 'https://jyj.taiyuan.gov.cn';
 
@@ -130,7 +129,7 @@ async function fetchItem(item: DataItem, referer: string): Promise<DataItem> {
         const info = $('.mainCont .explain').first();
         const pubDateText = info.find('em').first().text().trim();
         if (pubDateText) {
-            item.pubDate = timezone(parseDate(pubDateText, 'YYYY-MM-DD'), +8);
+            item.pubDate = parseDate(pubDateText, 'YYYY-MM-DD', 8);
         }
 
         const author = info.find('span').first().text().trim();
@@ -185,7 +184,7 @@ async function handler(ctx) {
             return {
                 title: a.attr('title') || a.text().trim(),
                 link,
-                pubDate: pubDateText ? timezone(parseDate(pubDateText, 'YYYY-MM-DD'), +8) : undefined,
+                pubDate: pubDateText ? parseDate(pubDateText, 'YYYY-MM-DD', 8) : undefined,
             };
         })
         .filter((item): item is DataItem => Boolean(item));

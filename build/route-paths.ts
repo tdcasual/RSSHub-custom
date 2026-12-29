@@ -775,6 +775,9 @@ export type RoutePath =
   | `/cosplaytele/popular/:period`
   | `/cosplaytele/tag/:tag`
   | `/costar/press-releases/:filter{.+}?`
+  | `/costco/cn/exhibition/:status?`
+  | `/costco/cn/promotion/:status?`
+  | `/costco/cn/story`
   | `/counter-strike/news/:category?/:language?`
   | `/cowlevel/element/:id`
   | `/coze/store/:type?`
@@ -1559,6 +1562,7 @@ export type RoutePath =
   | `/gov/shenzhen/zzb/:caty/:page?`
   | `/gov/sichuan/deyang/govpublicinfo/:countyName/:infoType?`
   | `/gov/sichuan/deyang/mztoday/:infoType?`
+  | `/gov/spc/:channel/:category`
   | `/gov/stats/:path{.+}?`
   | `/gov/suzhou/doc`
   | `/gov/suzhou/fg/:category{.+}?`

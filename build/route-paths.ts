@@ -1563,6 +1563,9 @@ export type RoutePath =
   | `/gov/sichuan/deyang/govpublicinfo/:countyName/:infoType?`
   | `/gov/sichuan/deyang/mztoday/:infoType?`
   | `/gov/spc/:channel/:category`
+  | `/gov/spp/`
+  | `/gov/spp/:category`
+  | `/gov/spp/xwfbh`
   | `/gov/stats/:path{.+}?`
   | `/gov/suzhou/doc`
   | `/gov/suzhou/fg/:category{.+}?`
@@ -2520,6 +2523,7 @@ export type RoutePath =
   | `/ngocn2/:category?`
   | `/nhentai/index/:key/:keyword/:mode?`
   | `/nhentai/search/:keyword/:mode?`
+  | `/nhk/bunken/kotoba`
   | `/nhk/news_web_easy`
   | `/nhk/news/:lang?`
   | `/niaogebiji/`

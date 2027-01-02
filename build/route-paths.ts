@@ -2830,6 +2830,7 @@ export type RoutePath =
   | `/plurk/topic/:topic`
   | `/plurk/user/:user`
   | `/pnas/:topicPath{.+}?`
+  | `/podchaser/podcasts/:id`
   | `/podwise/explore`
   | `/podwise/explore/:type`
   | `/polimi/news/:language?`
@@ -2992,6 +2993,7 @@ export type RoutePath =
   | `/rebase/geekdaily`
   | `/reinet/publications`
   | `/remnote/changelog`
+  | `/replaio/podcasts/:id`
   | `/rescuetime/release-notes/:os?`
   | `/researchgate/publications/:id`
   | `/resetera/thread/:id`
@@ -3037,6 +3039,7 @@ export type RoutePath =
   | `/rustcc/jobs`
   | `/rustcc/news`
   | `/ryo.lu/journal/:lang?`
+  | `/sagepub/current/:journal`
   | `/sakurazaka46/blog/:id?/:page?`
   | `/sakurazaka46/news`
   | `/samd/news/:typeId`

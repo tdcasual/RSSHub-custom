@@ -120764,6 +120764,7 @@ export default {
           }
         ],
         "name": "Oxford Academic - Journal",
+        "description": "QJE, RFS and ReStud use the publisher’s current issue feed if the issue or article pages are unavailable. Authors for these feeds are matched using Crossref.",
         "maintainers": [
           "Fatpandac"
         ],
@@ -125557,6 +125558,44 @@ export default {
     "apiRoutes": {},
     "name": "Proceedings of The National Academy of Sciences",
     "url": "pnas.org",
+    "lang": "en"
+  },
+  "podchaser": {
+    "routes": {
+      "/podcasts/:id": {
+        "path": "/podcasts/:id",
+        "categories": [
+          "multimedia"
+        ],
+        "view": 4,
+        "example": "/podchaser/podcasts/the-daily-243479",
+        "parameters": {
+          "id": "Podcast ID, the last part of the podcast page URL. The number at the end is also sufficient, e.g. `243479`"
+        },
+        "features": {
+          "supportPodcast": true
+        },
+        "radar": [
+          {
+            "source": [
+              "www.podchaser.com/podcasts/:id",
+              "www.podchaser.com/podcasts/:id/episodes/recent"
+            ],
+            "target": "/podcasts/:id"
+          }
+        ],
+        "name": "Podcast",
+        "maintainers": [
+          "TonyRL"
+        ],
+        "url": "www.podchaser.com/podcasts",
+        "location": "podcast.ts",
+        "module": () => import('@/routes/podchaser/podcast.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Podchaser",
+    "url": "www.podchaser.com",
     "lang": "en"
   },
   "podwise": {
@@ -131075,6 +131114,44 @@ export default {
     "url": "remnote.com",
     "lang": "en"
   },
+  "replaio": {
+    "routes": {
+      "/podcasts/:id": {
+        "path": "/podcasts/:id",
+        "categories": [
+          "multimedia"
+        ],
+        "view": 4,
+        "example": "/replaio/podcasts/global-news-podcast-skexBv",
+        "parameters": {
+          "id": "Podcast ID, the last part of the podcast page URL"
+        },
+        "features": {
+          "supportPodcast": true
+        },
+        "radar": [
+          {
+            "source": [
+              "replaio.com/podcasts/:id",
+              "replaio.com/:lang/podcasts/:id"
+            ],
+            "target": "/podcasts/:id"
+          }
+        ],
+        "name": "Podcast",
+        "maintainers": [
+          "TonyRL"
+        ],
+        "url": "replaio.com/podcasts",
+        "location": "podcast.ts",
+        "module": () => import('@/routes/replaio/podcast.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Replaio",
+    "url": "replaio.com",
+    "lang": "en"
+  },
   "rescuetime": {
     "routes": {
       "/release-notes/:os?": {
@@ -132859,6 +132936,47 @@ export default {
     "apiRoutes": {},
     "name": "Ryo Lu",
     "url": "ryo.lu",
+    "lang": "en"
+  },
+  "sagepub": {
+    "routes": {
+      "/current/:journal": {
+        "path": "/current/:journal",
+        "categories": [
+          "journal"
+        ],
+        "example": "/sagepub/current/enj",
+        "parameters": {
+          "journal": "Journal code from the Sage journal URL, e.g. enj for The Energy Journal."
+        },
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "journals.sagepub.com/toc/:journal/current"
+            ],
+            "target": "/current/:journal"
+          }
+        ],
+        "name": "Current Issue",
+        "description": "Uses the publisher’s table of contents, which can include online-first articles. Byline data comes from Crossref when available. Truncated previews are omitted.",
+        "maintainers": [
+          "skymagician"
+        ],
+        "location": "current.ts",
+        "module": () => import('@/routes/sagepub/current.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Sage Journals",
+    "url": "journals.sagepub.com",
     "lang": "en"
   },
   "sakurazaka46": {
@@ -160423,6 +160541,7 @@ export default {
         "maintainers": [
           "TonyRL"
         ],
+        "description": "If the issue page is unavailable, the publisher’s table of contents feed is used. It may include ahead-of-print articles. Author names are matched using Crossref.",
         "location": "current.ts",
         "module": () => import('@/routes/uchicago/current.ts')
       }
